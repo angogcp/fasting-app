@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 10, 10, 10;
+  --background-end-rgb: 20, 20, 20;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      135deg,
+      rgb(var(--background-start-rgb)) 0%,
+      rgb(var(--background-end-rgb)) 100%
+    );
+  min-height: 100vh;
+  font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #151515;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* 渐变文本 */
+.gradient-text {
+  @apply bg-gradient-to-r from-primary-400 to-secondary-400 bg-clip-text text-transparent;
+}
+
+/* 玻璃态效果 */
+.glass {
+  @apply backdrop-blur-lg bg-white/5 border border-white/10;
+}
+
+/* 卡片悬停效果 */
+.card-hover {
+  @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary-500/10;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  @apply bg-gradient-to-r from-primary-500 to-primary-600 text-white font-semibold py-3 px-6 rounded-xl 
+         hover:from-primary-600 hover:to-primary-700 active:scale-95 transition-all duration-200 
+         shadow-lg shadow-primary-500/20;
+}
+
+.btn-secondary {
+  @apply bg-gradient-to-r from-secondary-500 to-secondary-600 text-white font-semibold py-3 px-6 rounded-xl 
+         hover:from-secondary-600 hover:to-secondary-700 active:scale-95 transition-all duration-200 
+         shadow-lg shadow-secondary-500/20;
+}
+
+/* 输入框样式 */
+.input-field {
+  @apply bg-dark-surface border border-dark-border rounded-xl px-4 py-3 text-white 
+         focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+         transition-all duration-200;
+}
+
+/* 标签页样式 */
+.tab-active {
+  @apply text-primary-400 border-b-2 border-primary-400 font-semibold;
+}
+
+.tab-inactive {
+  @apply text-gray-400 hover:text-gray-300 transition-colors duration-200;
+}
